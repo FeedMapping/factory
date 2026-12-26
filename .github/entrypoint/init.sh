@@ -129,7 +129,7 @@ REMOTE_REPO="https://${GITHUB_ACTOR}:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}
 curl -fsSL "https://api.github.com/users/eq19/events/public" > events.json
 
 # Seed RANDOM from high-resolution time so each run differs.
-RANDOM=$(date +%s%N 2>/dev/null | tail -c 6 || echo $RANDOM)
+RANDOM=$({ date +%s%N 2>/dev/null | tail -c 6; } || echo "$RANDOM")
 
 ALL_MSGS=()
 
@@ -306,8 +306,8 @@ elif [[ "${JOBS_ID}" == "3" ]]; then
         MODE=freqtrade_live
       fi
 
+      echo -e "\n$hr\nFREQTRADE_MODE set to $MODE\n"
       echo "FREQTRADE_MODE=$MODE" >> "$GITHUB_ENV"
-      echo -e "\n$hr\nFREQTRADE_MODE set to $MODE\n$hr"
       exit 0
 
     fi
@@ -316,8 +316,8 @@ elif [[ "${JOBS_ID}" == "3" ]]; then
     
       echo "Dry-run is better than Live mode"
       if [ "$(echo "$DAYS1 < 3" | bc -l)" -eq 1 ]; then
+        echo -e "\n$hr\nFREQTRADE_MODE set to $MODE\n"
         echo "FREQTRADE_MODE=$MODE" >> "$GITHUB_ENV"
-        echo -e "\n$hr\nFREQTRADE_MODE set to $MODE\n$hr"
         exit 0
       fi
     
@@ -633,8 +633,8 @@ elif [[ "${JOBS_ID}" == "3" ]]; then
   done
 
   echo -e "\n🚀 All files updated (forced overwrite)!"
+  echo -e "\n$hr\nFREQTRADE_MODE set to $MODE\n"
   echo "FREQTRADE_MODE=$MODE" >> "$GITHUB_ENV"
-  echo -e "\n$hr\nFREQTRADE_MODE set to $MODE\n$hr"
 
 else
 
